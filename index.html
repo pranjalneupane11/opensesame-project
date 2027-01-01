@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Testing OfficeQue · Pranjal Neupane</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#132e29;font:18px/1.55 Arial,sans-serif}main{width:min(1100px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:24px 0;font-size:15px;border-bottom:1px solid #abb7a9}small,aside label{font: bold 12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase}section{display:grid;grid-template-columns:1.18fr 1fr;gap:6%;align-items:center;padding:68px 0;border-bottom:1px solid #abb7a9}h1,h2{font:normal clamp(48px,6.5vw,84px)/1 Georgia;letter-spacing:-.055em;margin:22px 0}h2{font-size:clamp(36px,4vw,54px)}em{color:#a53a1b}p{max-width:55ch;margin:16px 0}aside{background:#103e35;color:white;border-radius:18px;padding:clamp(20px,3vw,38px);box-shadow:0 7px 0 #b5d2bb}ol{padding:0;margin:24px 0}li{list-style:none;display:flex;gap:20px;align-items:center;background:#fdfbf4;color:#132e29;border-radius:6px;padding:12px 18px;margin:9px 0;font-weight:bold}li span{font:italic 26px Georgia;color:#ac4427;border-right:1px dashed #999;padding-right:16px}button{cursor:pointer;background:#daff99;border:none;color:#113c33;padding:13px 16px;font:bold 15px Arial;border-radius:5px}button:hover{background:white}button+button{background:transparent;color:white;text-decoration:underline}button+button:hover{color:#113c33}#result{min-height:4.7em;font-size:16px;margin-bottom:0}dl{margin:0}dt{font:52px Georgia;color:#a53a1b}dd{margin:0 0 10px;border-bottom:1px solid #ccc;padding-bottom:12px}footer{border:0}article{align-self:start}a{color:inherit}@media(max-width:760px){section{grid-template-columns:1fr;gap:24px;padding:36px 0}header{gap:5px}h1{font-size:clamp(42px,10vw,66px)}}
+.check{font:15px/1.6 monospace;background:#082f28;color:#daff99;padding:12px;margin:16px 0}button:focus-visible{outline:3px solid orange}details{border-top:1px solid #abb7a9;padding:12px 0}summary{cursor:pointer;font-weight:bold}details p{margin:9px 0}code{font-size:15px;overflow-wrap:anywhere}a{text-underline-offset:4px}a:hover{color:#a53a1b}#result{min-height:5em}aside{min-width:0}li{justify-content:flex-start}li b{margin-left:auto;font-size:14px}button:disabled{opacity:.75;cursor:default}h1{font-size:clamp(46px,6vw,76px)}</style></head><body><main>
+<header><b>Pranjal Neupane</b><small>OpenSesame · Software Engineering · Summer 2027</small></header>
+<section><div><small>OfficeQue &nbsp; / &nbsp; AI-assisted testing</small>
+<h1>Two clicks.<br><em>One place in line.</em></h1>
+<p>I’m Pranjal, a computer science student from Nepal studying at Youngstown State University. My team built OfficeQue so students can join a professor’s office hours queue and see when it’s their turn.</p>
+<p>Imagine you click “Join” and the page feels slow. You click again. Should you lose your spot, get a second one, or stay exactly where you are?</p>
+<p>Try joining twice as Alex. Watch the number of saved entries.</p></div>
+<aside><div class="row"><small>Office hours</small><small>Interactive simulation</small></div>
+<ol id="queue"><li>Queue open · No one waiting</li></ol>
+<button id="join">Join as Alex</button> <button id="reset">Reset</button>
+<div id="status" aria-live="polite"><div class="check" id="count">Saved entries = 0</div>
+<p id="result">Alex is ready to join. What should the app save after two attempts?</p></div></aside></section>
+<section><div><small>My Honors project</small><h2>How I used four AI agents</h2><p>I wanted to catch problems a student could experience even when the screen looked right. I used four agents to examine the same feature from different angles, then grouped overlapping findings and added JUnit tests.</p>
+<p>Here’s how I’d split up the double-click example. Select a role to see its task.</p>
+<details open><summary>UX agent</summary><p>Try joining again. Can Alex tell that the original spot is still there? A vague error might make Alex click a third time.</p></details>
+<details><summary>Database agent</summary><p>Count Alex’s active entries before and after the retry. The second request should leave the count at one.</p></details>
+<details><summary>Coding agent</summary><p>Trace the branch that handles an existing entry. Check that it rejects the duplicate before saving another row.</p></details>
+<details><summary>Integration agent</summary><p>Send the same request twice. Verify both the HTTP 409 response and the saved count. Either check alone could miss a bug.</p></details></div>
+<div><small>Across the OfficeQue project</small><dl><dt>469</dt><dd>Test cases recorded</dd><dt>33</dt><dd>Issues after grouping related findings</dd><dt>86</dt><dd>JUnit tests in the backend suite</dd></dl>
+<p><b>Inside the actual test</b></p><p>After the second request, the test checks the error message and then runs this assertion.</p>
+<div class="check"><code>assertEquals(1, queue.count());</code></div>
+<p>That last line matters. An app could display the right warning and still save a duplicate.</p>
+<a href="https://github.com/pranjalneupane11/officeque-public/blob/production/backend/src/test/java/edu/ysu/officeque/component/QueueComponentTest.java#L72-L85" target="_blank" rel="noopener">Read test C2-03 on GitHub ↗</a></div></section>
+<section><article><small>What I bring</small><h2>I start with the student’s question.</h2><p>At the CSIS department desk, I help students and faculty describe what happened when something went wrong. Working on OfficeQue taught me how to follow that story from a React screen through a Java Spring Boot API to PostgreSQL.</p>
+<p>I’m about to start peer tutoring at YSU. One habit I want to bring to tutoring and software development is asking, “What did you expect to happen?” The answer tells me where to look next.</p></article>
+<article><small>Why OpenSesame Engineering</small><h2>I want to build software that teaches.</h2><p>This summer, I’d like to pair with OpenSesame engineers and learn how to ship a change that learners can trust. I’d love to work on a question like “I finished my course, so why does my dashboard still say 50%?”</p>
+<p>Long term, I want to build tools that help people practice on the job. Imagine I wrote a test that checked only the error message. An AI tutor could ask, “What if the app saved two rows anyway?” Then I could write the missing check myself. That’s the kind of feedback I’d love to give and receive.</p></article></section>
+<footer><a href="https://github.com/pranjalneupane11/officeque-public">OfficeQue on GitHub ↗</a><small>Pranjal Neupane · Youngstown State University</small></footer>
+<p style="font-size:14px;padding-bottom:24px">I used AI to help create this page. The simulation illustrates a real test. The agent tasks are examples, and the demo runs locally in your browser.</p></main>
+<script>
+const get=id=>document.getElementById(id), list=get("queue"), msg=get("result"), count=get("count"), join=get("join");
+const initial=[list.innerHTML,msg.textContent,count.textContent,join.textContent];
+let entries=new Set();
+join.onclick=()=>{
+ const retry=entries.has("Alex");
+ entries.add("Alex");
+ list.innerHTML="<li><span>01</span>Alex <b>Waiting</b></li>";
+ count.textContent="Saved entries = "+entries.size;
+ msg.textContent=retry?"409 Conflict. Alex already has an active entry. The second request was rejected and Alex is still first in line.":"Alex is first in line. Try joining again to see how the app handles a duplicate request.";
+ join.textContent=retry?"Duplicate rejected":"Join again";
+ join.disabled=retry;
+};
+get("reset").onclick=()=>{entries.clear();[list.innerHTML,msg.textContent,count.textContent,join.textContent]=initial;join.disabled=false};
+</script></body></html>
